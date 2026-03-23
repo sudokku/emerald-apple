@@ -80,10 +80,11 @@ Plan: 2 of 2
 |---|-------------|------|--------|-----------|
 | 260323-656 | Replace sourceCompatibility/targetCompatibility with tasks.withType(JavaCompile) release target in build.gradle | 2026-03-23 | 5acbbef | [260323-656-replace-sourcecompatibility-targetcompat](./quick/260323-656-replace-sourcecompatibility-targetcompat/) |
 | 260323-w4i | Add MC 1.21.4+ items entry point JSON for emerald_apple item model dispatch | 2026-03-23 | 0119f94 | [260323-w4i-add-items-entry-point-for-mc-1-21-4-item](./quick/260323-w4i-add-items-entry-point-for-mc-1-21-4-item/) |
+| 260323-w8u | Add Mod Menu as modLocalRuntime dev dependency via Terraformers Maven | 2026-03-23 | 3317958 | [260323-w8u-add-mod-menu-dev-dependency-for-runclien](./quick/260323-w8u-add-mod-menu-dev-dependency-for-runclien/) |
 
 ## Session Continuity
 
-**Last session:** 2026-03-23 - Completed quick task 260323-w4i: Add MC 1.21.4+ items entry point JSON for emerald_apple item model dispatch
+**Last session:** 2026-03-23 - Completed quick task 260323-w8u: Add Mod Menu as modLocalRuntime dev dependency via Terraformers Maven
 **Handoff note:** Begin with Phase 1 (`/gsd:plan-phase 1`). All architecture context is in `.planning/research/ARCHITECTURE.md` and `.planning/research/PITFALLS.md`.
 
 ---
