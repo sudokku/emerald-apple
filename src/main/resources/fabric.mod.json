@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "emerald_apple",
+  "version": "${version}",
+  "name": "Emerald Apple",
+  "description": "A craftable emerald apple that lets you relocate villagers and earn stackable Hero of the Village.",
+  "authors": ["Radu Chirilov"],
+  "contact": {
+    "homepage": "https://github.com/sudokku/emerald-apple",
+    "sources": "https://github.com/sudokku/emerald-apple",
+    "issues": "https://github.com/sudokku/emerald-apple/issues"
+  },
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.sudokku.emeraldapple.EmeraldAppleMod"]
+  },
+  "mixins": ["emerald_apple.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11"
+  }
+}
