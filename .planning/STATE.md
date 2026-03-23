@@ -1,0 +1,90 @@
+---
+gsd_state_version: 1.0
+milestone: v1.0
+milestone_name: milestone
+status: unknown
+last_updated: "2026-03-23T01:59:35.073Z"
+progress:
+  total_phases: 4
+  completed_phases: 1
+  total_plans: 2
+  completed_plans: 2
+---
+
+# State: Emerald Apple
+
+## Project Reference
+
+**Core Value:** Players can effortlessly relocate villagers and earn stackable trade discounts using a single craftable item that fits naturally into vanilla Minecraft mechanics.
+
+**Current Focus:** Phase 01 — item-foundation
+
+## Current Position
+
+Phase: 01 (item-foundation) — EXECUTING
+Plan: 2 of 2
+
+## Phases at a Glance
+
+| Phase | Name | Status |
+|-------|------|--------|
+| 1 | Item Foundation | Not started |
+| 2 | Eat Effect and Config | Not started |
+| 3 | Brain Injection Scaffold | Not started |
+| 4 | Follow Behavior | Not started |
+
+## Performance Metrics
+
+| Metric | Value |
+|--------|-------|
+| Phases complete | 0 / 4 |
+| Plans complete | 0 / ? |
+| Requirements done | 0 / 31 |
+| Session count | 0 |
+| Phase 01-item-foundation P01 | 5min | 2 tasks | 16 files |
+| Phase 01-item-foundation P02 | 3min | 1 tasks | 4 files |
+
+## Accumulated Context
+
+### Key Decisions Made
+
+| Decision | Rationale |
+|----------|-----------|
+| Brain Task injection (not TemptGoal) for villager follow | Villagers use Brain system exclusively; TemptGoal is silently ignored |
+| `finishUsing()` override (not ConsumableComponent effect) for stacking | Prevents double-application; simpler and sufficient |
+| IDLE activity for follow task, priority above wander | Villagers should be tempted when free, not when working/meeting/panicking |
+| Baby villager no-op inside task (not guarded at injection) | `initBrain()` is called again on grow-up; task-level check handles both states cleanly |
+| Gson for config (no library dep) | Only 3 values; adding Cloth Config is overkill |
+| Mojang official mappings (not Yarn) | Yarn deprecated after 1.21.11; Mojang mappings forward-compatible with MC 26.1 |
+| Expand `MEMORY_MODULES`/`SENSORS` in `onInitialize` (not inside Mixin) | `createBrainProfile()` reads these lists before `initBrain()` runs; must be done earlier |
+
+### Critical Implementation Notes
+
+- `VillagerEntityAccessor` must expand `MEMORY_MODULES` and `SENSORS` static lists in `onInitialize()` — NOT inside the Brain Mixin; `createBrainProfile()` reads them before `initBrain()` runs
+- `ConsumableComponent` must declare NO effects; all stacking logic lives in `finishUsing()` override only
+- Amplifier is 0-indexed: Level I = amplifier 0, Level V = amplifier 4. First-eat formula: `newAmplifier = Math.min(currentAmplifier + 1, maxLevel - 1)` with `currentAmplifier = -1` when no effect is active
+- Phase 3 implementation note: verify task priority integer for `Activity.IDLE` against decompiled `VillagerTasks.java` (`./gradlew genSources`) — ARCHITECTURE.md recommends 4 with MEDIUM confidence only
+- Phase 3 implementation note: verify sensor default tick rate; may need `getTickRate()` override returning 20 for performance
+
+### Todos
+
+- (none yet)
+
+### Blockers
+
+- (none)
+
+### Quick Tasks Completed
+
+| # | Description | Date | Commit | Directory |
+|---|-------------|------|--------|-----------|
+| 260323-656 | Replace sourceCompatibility/targetCompatibility with tasks.withType(JavaCompile) release target in build.gradle | 2026-03-23 | 5acbbef | [260323-656-replace-sourcecompatibility-targetcompat](./quick/260323-656-replace-sourcecompatibility-targetcompat/) |
+| 260323-w4i | Add MC 1.21.4+ items entry point JSON for emerald_apple item model dispatch | 2026-03-23 | 0119f94 | [260323-w4i-add-items-entry-point-for-mc-1-21-4-item](./quick/260323-w4i-add-items-entry-point-for-mc-1-21-4-item/) |
+
+## Session Continuity
+
+**Last session:** 2026-03-23 - Completed quick task 260323-w4i: Add MC 1.21.4+ items entry point JSON for emerald_apple item model dispatch
+**Handoff note:** Begin with Phase 1 (`/gsd:plan-phase 1`). All architecture context is in `.planning/research/ARCHITECTURE.md` and `.planning/research/PITFALLS.md`.
+
+---
+*State initialized: 2026-03-23*
