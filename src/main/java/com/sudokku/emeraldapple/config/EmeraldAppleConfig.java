@@ -18,6 +18,8 @@ public class EmeraldAppleConfig {
     public int hero_effect_duration_seconds = 120;
     public int villager_follow_range = 16;
     public int max_hero_level = 5;
+    public String duration_multiplier_type = "none";
+    public double duration_multiplier_value = 1.0;
 
     public static EmeraldAppleConfig get() {
         return INSTANCE;
@@ -51,5 +53,9 @@ public class EmeraldAppleConfig {
         hero_effect_duration_seconds = Math.max(1, hero_effect_duration_seconds);
         villager_follow_range = Math.max(1, villager_follow_range);
         max_hero_level = Math.max(1, max_hero_level);
+        duration_multiplier_value = Math.max(0.0, duration_multiplier_value);
+        if (!"none".equals(duration_multiplier_type) && !"additive".equals(duration_multiplier_type) && !"multiply".equals(duration_multiplier_type)) {
+            duration_multiplier_type = "none";
+        }
     }
 }
