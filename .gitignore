@@ -2,3 +2,4 @@
 *.class
 build/
 .gradle/
+/Users/radu/Developer/emerald-apple/.claude/worktrees/agent-ab899314/logs/
