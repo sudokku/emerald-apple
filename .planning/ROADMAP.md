@@ -52,7 +52,10 @@ Plans:
   2. With F3 Brain debug enabled, a villager's Brain inspector shows the custom sensor and memory module slot present
   3. Holding an Emerald Apple within range of a villager causes the `NEAREST_TEMPTING_PLAYER` memory to be populated (visible in F3 Brain debug); moving out of range or switching items erases it
   4. A skeleton task injected into the IDLE activity runs each tick without error (confirmed via log output or debug statement before navigation is wired)
-**Plans**: TBD
+**Plans:** 1/2 plans executed
+Plans:
+- [x] 03-01-PLAN.md -- Registration classes (ModMemoryModuleTypes, ModSensorTypes), VillagerAccessor, FollowPlayerSensor, onInitialize wiring, and unit tests
+- [ ] 03-02-PLAN.md -- FollowEmeraldAppleTaskSkeleton, VillagerMixin brain injection, and in-game verification
 
 ### Phase 4: Follow Behavior
 **Goal**: Villagers navigate toward apple-holding players within range and stop correctly under all guard conditions
@@ -72,7 +75,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Item Foundation | 2/2 | Complete   | 2026-03-23 |
 | 2. Eat Effect and Config | 2/2 | Complete   | 2026-03-24 |
-| 3. Brain Injection Scaffold | 0/? | Not started | - |
+| 3. Brain Injection Scaffold | 1/2 | In Progress|  |
 | 4. Follow Behavior | 0/? | Not started | - |
 
 ---

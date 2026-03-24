@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to plan
-last_updated: "2026-03-24T06:28:19.363Z"
+status: Ready to execute
+last_updated: "2026-03-24T22:01:13.072Z"
 progress:
   total_phases: 4
   completed_phases: 2
-  total_plans: 4
-  completed_plans: 4
+  total_plans: 6
+  completed_plans: 5
 ---
 
 # State: Emerald Apple
@@ -17,12 +17,12 @@ progress:
 
 **Core Value:** Players can effortlessly relocate villagers and earn stackable trade discounts using a single craftable item that fits naturally into vanilla Minecraft mechanics.
 
-**Current Focus:** Phase 02 — eat-effect-and-config
+**Current Focus:** Phase 03 — brain-injection-scaffold
 
 ## Current Position
 
-Phase: 3
-Plan: Not started
+Phase: 03 (brain-injection-scaffold) — EXECUTING
+Plan: 2 of 2
 
 ## Phases at a Glance
 
@@ -45,6 +45,7 @@ Plan: Not started
 | Phase 01-item-foundation P02 | 3min | 1 tasks | 4 files |
 | Phase 02-eat-effect-and-config P01 | 2min | 1 tasks | 2 files |
 | Phase 02-eat-effect-and-config P02 | 7min | 2 tasks | 3 files |
+| Phase 03-brain-injection-scaffold P01 | 4min | 1 tasks | 8 files |
 
 ## Accumulated Context
 
@@ -85,10 +86,11 @@ Plan: Not started
 | 260323-w8u | Add Mod Menu as modLocalRuntime dev dependency via Terraformers Maven | 2026-03-23 | 3317958 | [260323-w8u-add-mod-menu-dev-dependency-for-runclien](./quick/260323-w8u-add-mod-menu-dev-dependency-for-runclien/) |
 | 260324-usd | Add effect duration override config value to EmeraldAppleConfig | 2026-03-24 | 3f7a440 | [260324-usd-add-effect-duration-override-config-valu](./quick/260324-usd-add-effect-duration-override-config-valu/) |
 | 260324-v3v | Add configurable hero effect duration scaling (none/additive/multiply modes) | 2026-03-24 | 20e7291 | [260324-v3v-add-hero-of-the-village-effect-duration-](./quick/260324-v3v-add-hero-of-the-village-effect-duration-/) |
+| 260324-vd9 | Update EmeraldAppleConfig defaults: base_duration=120s, multiplier_type=multiply, duration_multiplier_value=2.0 | 2026-03-24 | 9cd9373 | [260324-vd9-update-emeraldappleconfig-defaults-base-](./quick/260324-vd9-update-emeraldappleconfig-defaults-base-/) |
 
 ## Session Continuity
 
-**Last session:** 2026-03-24 - Completed quick task 260324-v3v: Add configurable hero effect duration scaling (none/additive/multiply modes)
+**Last session:** 2026-03-24T22:01:13.068Z
 **Handoff note:** Begin with Phase 1 (`/gsd:plan-phase 1`). All architecture context is in `.planning/research/ARCHITECTURE.md` and `.planning/research/PITFALLS.md`.
 
 ---
