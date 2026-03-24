@@ -50,28 +50,31 @@ completed: 2026-03-25
 
 ## Performance
 
-- **Duration:** 5 min
+- **Duration:** ~15 min (including in-game verification)
 - **Started:** 2026-03-25
 - **Completed:** 2026-03-25
-- **Tasks:** 1 auto + 1 checkpoint (human-verify pending)
+- **Tasks:** 1 auto + 1 human-verify checkpoint (approved)
 - **Files modified:** 3
 
 ## Accomplishments
 
-- `FollowEmeraldAppleTaskSkeleton` created — extends `Behavior<Villager>`, requires `NEAREST_TEMPTING_PLAYER` memory present, logs debug message in `start()`, exits immediately via `canStillUse() = false`
+- `FollowEmeraldAppleTaskSkeleton` created — extends `Behavior<Villager>`, requires `NEAREST_TEMPTING_PLAYER` memory present, logs message in `start()`, exits immediately via `canStillUse() = false`
 - `VillagerMixin` created — `@Mixin(Villager.class)`, injects at `@At("RETURN")` of `registerBrainGoals`, adds skeleton task to `Activity.IDLE` at priority 4 using `brain.addActivity()`
 - `emerald_apple.mixins.json` updated — `VillagerMixin` added to `mixins` array alongside `VillagerAccessor`
 - `./gradlew build` passes (BUILD SUCCESSFUL, all tests pass)
+- Human-verified in-game: game starts without crash, F3 Brain debug shows custom memory and sensor, INFO log message appears 20 times/second confirming skeleton task fires when `NEAREST_TEMPTING_PLAYER` memory is present
 
 ## Task Commits
 
 Each task was committed atomically:
 
 1. **Task 1: Create skeleton task and VillagerMixin** - `7c48031` (feat)
+2. **Debug fix: LOGGER.debug → LOGGER.info** - `36f0dac` (fix — deviation Rule 1)
+3. **Task 2: In-game verification** — approved by human; no additional code commit
 
 ## Files Created/Modified
 
-- `src/main/java/com/sudokku/emeraldapple/brain/task/FollowEmeraldAppleTaskSkeleton.java` - Skeleton Behavior<Villager> task with NEAREST_TEMPTING_PLAYER precondition and debug log
+- `src/main/java/com/sudokku/emeraldapple/brain/task/FollowEmeraldAppleTaskSkeleton.java` - Skeleton Behavior<Villager> task with NEAREST_TEMPTING_PLAYER precondition and INFO log
 - `src/main/java/com/sudokku/emeraldapple/mixin/VillagerMixin.java` - Mixin injecting skeleton into IDLE activity at registerBrainGoals RETURN
 - `src/main/resources/emerald_apple.mixins.json` - Added VillagerMixin to mixins array
 
@@ -83,26 +86,35 @@ Each task was committed atomically:
 
 ## Deviations from Plan
 
-None - plan executed exactly as written. Mojang-mapped names from RESEARCH.md applied correctly on first attempt. Build passed without modification.
+### Auto-fixed Issues
+
+**1. [Rule 1 - Bug] LOGGER.debug not visible in runClient log level**
+- **Found during:** Task 2 (in-game verification)
+- **Issue:** The skeleton task log message was absent in the terminal because `runClient` defaults to INFO log level and the original code used `LOGGER.debug(...)`
+- **Fix:** Changed `LOGGER.debug` to `LOGGER.info` in `FollowEmeraldAppleTaskSkeleton.java`
+- **Files modified:** `src/main/java/com/sudokku/emeraldapple/brain/task/FollowEmeraldAppleTaskSkeleton.java`
+- **Verification:** INFO log message appeared 20 times/second in runClient output; human confirmed
+- **Committed in:** `36f0dac`
+
+---
+
+**Total deviations:** 1 auto-fixed (Rule 1 — bug fix)
+**Impact on plan:** Fix was necessary to satisfy the in-game verification acceptance criterion. No scope creep. Phase 4 should downgrade back to DEBUG once real navigation is wired.
 
 ## Issues Encountered
 
-None.
+None beyond the debug log level deviation documented above.
 
 ## User Setup Required
 
-Task 2 (human-verify) requires running `./gradlew runClient` and verifying in-game that:
-1. Game starts without crash (no IllegalStateException, no MixinError)
-2. F3 Brain debug shows `emerald_apple:nearest_tempting_player` memory slot on a villager
-3. Memory populates when holding Emerald Apple within 16 blocks
-4. Memory clears when switching to non-apple item or moving out of range
-5. Log contains `[EmeraldApple] FollowTask skeleton started for villager` when memory is present
+None — in-game verification is complete and approved.
 
 ## Next Phase Readiness
 
-- Phase 3 complete once human-verify checkpoint passes
-- Phase 4 can replace `FollowEmeraldAppleTaskSkeleton` with the full locomotion follow task
-- All Brain scaffold infrastructure is in place: memory type, sensor type, Villager static list expansion, IDLE task injection
+- Phase 3 Brain injection pipeline proven end-to-end: registration (Plan 01) + injection (this plan) + runtime execution all verified
+- Phase 4 (Follow Behavior) can replace `FollowEmeraldAppleTaskSkeleton` with the real follow task using `WalkToTarget`/`NavigateToEntity` and add behavioral guards (baby, sleeping, panicking)
+- `VillagerMixin` injection point and priority 4 confirmed correct — Phase 4 only needs to swap the task class
+- Consider reverting `LOGGER.info` back to `LOGGER.debug` in the final task once navigation is confirmed working
 
 ---
 *Phase: 03-brain-injection-scaffold*
@@ -113,5 +125,6 @@ Task 2 (human-verify) requires running `./gradlew runClient` and verifying in-ga
 - `src/main/java/com/sudokku/emeraldapple/brain/task/FollowEmeraldAppleTaskSkeleton.java` exists
 - `src/main/java/com/sudokku/emeraldapple/mixin/VillagerMixin.java` exists
 - `src/main/resources/emerald_apple.mixins.json` updated with VillagerMixin
-- Task commit 7c48031 verified in git log
-- `./gradlew build` BUILD SUCCESSFUL
+- Task commit `7c48031` verified in git log
+- Debug fix commit `36f0dac` verified in git log
+- Human verification approved — Brain injection pipeline confirmed working end-to-end
