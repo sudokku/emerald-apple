@@ -8,7 +8,7 @@
 ## Phases
 
 - [x] **Phase 1: Item Foundation** - Craftable Emerald Apple with correct visuals, creative tab placement, and mod metadata (completed 2026-03-23)
-- [ ] **Phase 2: Eat Effect and Config** - Stackable Hero of the Village effect with configurable duration and level cap
+- [x] **Phase 2: Eat Effect and Config** - Stackable Hero of the Village effect with configurable duration and level cap (completed 2026-03-24)
 - [ ] **Phase 3: Brain Injection Scaffold** - Custom memory type, sensor type, and accessor injection verified with a no-op task
 - [ ] **Phase 4: Follow Behavior** - Complete villager navigation with all behavioral guards
 
@@ -38,7 +38,7 @@ Plans:
   3. Drinking milk cancels the effect with no mod interference
   4. The file `config/emerald_apple.json` is created with default values on first launch and changes to `hero_effect_duration_seconds`, `villager_follow_range`, or `max_hero_level` take effect on next load
   5. The effect does not apply on the client in a singleplayer session (server-side guard; no desync occurs when testing on a local server)
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 Plans:
 - [ ] 02-01-PLAN.md -- EmeraldAppleConfig class with Gson read/write, clamping, error recovery, and unit tests
 - [ ] 02-02-PLAN.md -- finishUsing() override for stacking Hero of the Village effect, onInitialize wiring, and unit tests
@@ -71,7 +71,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Item Foundation | 2/2 | Complete   | 2026-03-23 |
-| 2. Eat Effect and Config | 1/2 | In Progress|  |
+| 2. Eat Effect and Config | 2/2 | Complete   | 2026-03-24 |
 | 3. Brain Injection Scaffold | 0/? | Not started | - |
 | 4. Follow Behavior | 0/? | Not started | - |
 

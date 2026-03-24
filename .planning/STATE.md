@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to execute
-last_updated: "2026-03-24T06:13:52.724Z"
+status: Ready to plan
+last_updated: "2026-03-24T06:28:19.363Z"
 progress:
   total_phases: 4
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 4
-  completed_plans: 3
+  completed_plans: 4
 ---
 
 # State: Emerald Apple
@@ -21,8 +21,8 @@ progress:
 
 ## Current Position
 
-Phase: 02 (eat-effect-and-config) — EXECUTING
-Plan: 2 of 2
+Phase: 3
+Plan: Not started
 
 ## Phases at a Glance
 
@@ -44,6 +44,7 @@ Plan: 2 of 2
 | Phase 01-item-foundation P01 | 5min | 2 tasks | 16 files |
 | Phase 01-item-foundation P02 | 3min | 1 tasks | 4 files |
 | Phase 02-eat-effect-and-config P01 | 2min | 1 tasks | 2 files |
+| Phase 02-eat-effect-and-config P02 | 7min | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -82,10 +83,12 @@ Plan: 2 of 2
 | 260323-656 | Replace sourceCompatibility/targetCompatibility with tasks.withType(JavaCompile) release target in build.gradle | 2026-03-23 | 5acbbef | [260323-656-replace-sourcecompatibility-targetcompat](./quick/260323-656-replace-sourcecompatibility-targetcompat/) |
 | 260323-w4i | Add MC 1.21.4+ items entry point JSON for emerald_apple item model dispatch | 2026-03-23 | 0119f94 | [260323-w4i-add-items-entry-point-for-mc-1-21-4-item](./quick/260323-w4i-add-items-entry-point-for-mc-1-21-4-item/) |
 | 260323-w8u | Add Mod Menu as modLocalRuntime dev dependency via Terraformers Maven | 2026-03-23 | 3317958 | [260323-w8u-add-mod-menu-dev-dependency-for-runclien](./quick/260323-w8u-add-mod-menu-dev-dependency-for-runclien/) |
+| 260324-usd | Add effect duration override config value to EmeraldAppleConfig | 2026-03-24 | 3f7a440 | [260324-usd-add-effect-duration-override-config-valu](./quick/260324-usd-add-effect-duration-override-config-valu/) |
+| 260324-v3v | Add configurable hero effect duration scaling (none/additive/multiply modes) | 2026-03-24 | 20e7291 | [260324-v3v-add-hero-of-the-village-effect-duration-](./quick/260324-v3v-add-hero-of-the-village-effect-duration-/) |
 
 ## Session Continuity
 
-**Last session:** 2026-03-24T06:13:52.720Z
+**Last session:** 2026-03-24 - Completed quick task 260324-v3v: Add configurable hero effect duration scaling (none/additive/multiply modes)
 **Handoff note:** Begin with Phase 1 (`/gsd:plan-phase 1`). All architecture context is in `.planning/research/ARCHITECTURE.md` and `.planning/research/PITFALLS.md`.
 
 ---
