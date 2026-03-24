@@ -118,4 +118,61 @@ class EmeraldAppleConfigTest {
         assertEquals(1, instance.villager_follow_range, "Negative range should be clamped to 1");
         assertEquals(1, instance.max_hero_level, "Zero max level should be clamped to 1");
     }
+
+    // --- Multiplier type/value defaults ---
+
+    @Test
+    void defaultMultiplierType() {
+        assertEquals("none", new EmeraldAppleConfig().duration_multiplier_type);
+    }
+
+    @Test
+    void defaultMultiplierValue() {
+        assertEquals(1.0, new EmeraldAppleConfig().duration_multiplier_value);
+    }
+
+    // --- Multiplier clamping ---
+
+    @Test
+    void clampNegativeMultiplierValue() {
+        EmeraldAppleConfig cfg = new EmeraldAppleConfig();
+        cfg.duration_multiplier_value = -1.0;
+        cfg.clamp();
+        assertEquals(0.0, cfg.duration_multiplier_value);
+    }
+
+    @Test
+    void clampInvalidMultiplierType() {
+        EmeraldAppleConfig cfg = new EmeraldAppleConfig();
+        cfg.duration_multiplier_type = "garbage";
+        cfg.clamp();
+        assertEquals("none", cfg.duration_multiplier_type);
+    }
+
+    // --- Multiplier field load/round-trip ---
+
+    @Test
+    void loadReadsMultiplierFields() throws Exception {
+        Path configPath = tempDir.resolve("emerald_apple.json");
+        String json = "{\"duration_multiplier_type\":\"additive\",\"duration_multiplier_value\":30.0}";
+        Files.writeString(configPath, json);
+
+        EmeraldAppleConfig.loadFrom(configPath);
+
+        EmeraldAppleConfig instance = EmeraldAppleConfig.get();
+        assertEquals("additive", instance.duration_multiplier_type);
+        assertEquals(30.0, instance.duration_multiplier_value);
+    }
+
+    @Test
+    void loadNormalizesInvalidType() throws Exception {
+        Path configPath = tempDir.resolve("emerald_apple.json");
+        String json = "{\"duration_multiplier_type\":\"garbage\"}";
+        Files.writeString(configPath, json);
+
+        EmeraldAppleConfig.loadFrom(configPath);
+
+        EmeraldAppleConfig instance = EmeraldAppleConfig.get();
+        assertEquals("none", instance.duration_multiplier_type);
+    }
 }
