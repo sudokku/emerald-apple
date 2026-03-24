@@ -9,7 +9,7 @@
 
 - [x] **Phase 1: Item Foundation** - Craftable Emerald Apple with correct visuals, creative tab placement, and mod metadata (completed 2026-03-23)
 - [x] **Phase 2: Eat Effect and Config** - Stackable Hero of the Village effect with configurable duration and level cap (completed 2026-03-24)
-- [ ] **Phase 3: Brain Injection Scaffold** - Custom memory type, sensor type, and accessor injection verified with a no-op task
+- [x] **Phase 3: Brain Injection Scaffold** - Custom memory type, sensor type, and accessor injection verified with a no-op task (completed 2026-03-24)
 - [ ] **Phase 4: Follow Behavior** - Complete villager navigation with all behavioral guards
 
 ## Phase Details
@@ -52,10 +52,10 @@ Plans:
   2. With F3 Brain debug enabled, a villager's Brain inspector shows the custom sensor and memory module slot present
   3. Holding an Emerald Apple within range of a villager causes the `NEAREST_TEMPTING_PLAYER` memory to be populated (visible in F3 Brain debug); moving out of range or switching items erases it
   4. A skeleton task injected into the IDLE activity runs each tick without error (confirmed via log output or debug statement before navigation is wired)
-**Plans:** 1/2 plans executed
+**Plans:** 2/2 plans complete
 Plans:
 - [x] 03-01-PLAN.md -- Registration classes (ModMemoryModuleTypes, ModSensorTypes), VillagerAccessor, FollowPlayerSensor, onInitialize wiring, and unit tests
-- [ ] 03-02-PLAN.md -- FollowEmeraldAppleTaskSkeleton, VillagerMixin brain injection, and in-game verification
+- [x] 03-02-PLAN.md -- FollowEmeraldAppleTaskSkeleton, VillagerMixin brain injection, and in-game verification
 
 ### Phase 4: Follow Behavior
 **Goal**: Villagers navigate toward apple-holding players within range and stop correctly under all guard conditions
@@ -75,7 +75,7 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Item Foundation | 2/2 | Complete   | 2026-03-23 |
 | 2. Eat Effect and Config | 2/2 | Complete   | 2026-03-24 |
-| 3. Brain Injection Scaffold | 1/2 | In Progress|  |
+| 3. Brain Injection Scaffold | 2/2 | Complete   | 2026-03-24 |
 | 4. Follow Behavior | 0/? | Not started | - |
 
 ---
