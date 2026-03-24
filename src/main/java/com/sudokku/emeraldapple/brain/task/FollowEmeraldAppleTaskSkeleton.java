@@ -25,7 +25,7 @@ public class FollowEmeraldAppleTaskSkeleton extends Behavior<Villager> {
 
     @Override
     protected void start(ServerLevel level, Villager villager, long gameTime) {
-        LOGGER.debug("[EmeraldApple] FollowTask skeleton started for villager {}", villager.getUUID());
+        LOGGER.info("[EmeraldApple] FollowTask skeleton started for villager {}", villager.getUUID());
     }
 
     @Override
