@@ -123,12 +123,12 @@ class EmeraldAppleConfigTest {
 
     @Test
     void defaultMultiplierType() {
-        assertEquals("none", new EmeraldAppleConfig().duration_multiplier_type);
+        assertEquals("multiply", new EmeraldAppleConfig().duration_multiplier_type);
     }
 
     @Test
     void defaultMultiplierValue() {
-        assertEquals(1.0, new EmeraldAppleConfig().duration_multiplier_value);
+        assertEquals(2.0, new EmeraldAppleConfig().duration_multiplier_value);
     }
 
     // --- Multiplier clamping ---

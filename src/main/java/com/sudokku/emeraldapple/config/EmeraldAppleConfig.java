@@ -18,8 +18,8 @@ public class EmeraldAppleConfig {
     public int hero_effect_duration_seconds = 120;
     public int villager_follow_range = 16;
     public int max_hero_level = 5;
-    public String duration_multiplier_type = "none";
-    public double duration_multiplier_value = 1.0;
+    public String duration_multiplier_type = "multiply";
+    public double duration_multiplier_value = 2.0;
 
     public static EmeraldAppleConfig get() {
         return INSTANCE;
