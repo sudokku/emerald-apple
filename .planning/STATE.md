@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: Ready to plan
-last_updated: "2026-03-24T23:52:03.185Z"
+status: Phase complete — ready for verification
+last_updated: "2026-03-25T02:44:28.469Z"
 progress:
   total_phases: 4
-  completed_phases: 3
-  total_plans: 6
-  completed_plans: 6
+  completed_phases: 4
+  total_plans: 8
+  completed_plans: 8
 ---
 
 # State: Emerald Apple
@@ -17,12 +17,12 @@ progress:
 
 **Core Value:** Players can effortlessly relocate villagers and earn stackable trade discounts using a single craftable item that fits naturally into vanilla Minecraft mechanics.
 
-**Current Focus:** Phase 03 — brain-injection-scaffold
+**Current Focus:** Phase 04 — follow-behavior
 
 ## Current Position
 
-Phase: 4
-Plan: Not started
+Phase: 04 (follow-behavior) — EXECUTING
+Plan: 2 of 2
 
 ## Phases at a Glance
 
@@ -48,6 +48,8 @@ Plan: Not started
 | Phase 03-brain-injection-scaffold P01 | 4min | 1 tasks | 8 files |
 | Phase 03-brain-injection-scaffold P02 | 5min | 1 tasks | 3 files |
 | Phase 03-brain-injection-scaffold P02 | 15min | 2 tasks | 3 files |
+| Phase 04-follow-behavior P01 | 2min | 2 tasks | 4 files |
+| Phase 04-follow-behavior P02 | 0 | 1 tasks | 0 files |
 
 ## Accumulated Context
 
@@ -57,8 +59,9 @@ Plan: Not started
 |----------|-----------|
 | Brain Task injection (not TemptGoal) for villager follow | Villagers use Brain system exclusively; TemptGoal is silently ignored |
 | `finishUsing()` override (not ConsumableComponent effect) for stacking | Prevents double-application; simpler and sufficient |
-| IDLE activity for follow task, priority above wander | Villagers should be tempted when free, not when working/meeting/panicking |
+| IDLE, WORK, and MEET activities for follow task, priority 4 in all three | IS_PANICKING is absent from Villager brain (pig/hoglin only) and caused silent task failure; task must be in WORK+MEET because employed villagers spend ticks 2000-11000 (7 of 12 waking hours) outside IDLE |
 | Baby villager no-op inside task (not guarded at injection) | `initBrain()` is called again on grow-up; task-level check handles both states cleanly |
+| Panic/raid guard in canStillUse (not precondition) | Brain.tickEachRunningBehavior runs ALL running behaviors regardless of active activity — activity switch does not stop running tasks. canStillUse returning false is the only interception point. Guard checks brain.isActive(PANIC, RAID, PRE_RAID, HIDE). |
 | Gson for config (no library dep) | Only 3 values; adding Cloth Config is overkill |
 | Mojang official mappings (not Yarn) | Yarn deprecated after 1.21.11; Mojang mappings forward-compatible with MC 26.1 |
 | Expand `MEMORY_MODULES`/`SENSORS` in `onInitialize` (not inside Mixin) | `createBrainProfile()` reads these lists before `initBrain()` runs; must be done earlier |
@@ -92,7 +95,7 @@ Plan: Not started
 
 ## Session Continuity
 
-**Last session:** 2026-03-24T23:48:50.379Z
+**Last session:** 2026-03-25T02:44:28.467Z
 **Handoff note:** Begin with Phase 1 (`/gsd:plan-phase 1`). All architecture context is in `.planning/research/ARCHITECTURE.md` and `.planning/research/PITFALLS.md`.
 
 ---
