@@ -2,7 +2,7 @@ package com.sudokku.emeraldapple.mixin;
 
 import com.google.common.collect.ImmutableList;
 import com.mojang.datafixers.util.Pair;
-import com.sudokku.emeraldapple.brain.task.FollowEmeraldAppleTaskSkeleton;
+import com.sudokku.emeraldapple.brain.task.FollowEmeraldAppleTask;
 import net.minecraft.world.entity.ai.Brain;
 import net.minecraft.world.entity.ai.behavior.BehaviorControl;
 import net.minecraft.world.entity.npc.villager.Villager;
@@ -23,7 +23,7 @@ public abstract class VillagerMixin {
         brain.addActivity(
             Activity.IDLE,
             ImmutableList.of(
-                Pair.of(4, new FollowEmeraldAppleTaskSkeleton())
+                Pair.of(4, new FollowEmeraldAppleTask())
             )
         );
     }
