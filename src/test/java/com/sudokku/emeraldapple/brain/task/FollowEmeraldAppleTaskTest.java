@@ -59,7 +59,10 @@ class FollowEmeraldAppleTaskTest {
     }
 
     @Test
-    void preconditionMapContainsIsPanickingValueAbsent() throws Exception {
+    void preconditionMapDoesNotContainIsPanicking() throws Exception {
+        // IS_PANICKING is not in the Villager brain's memory map. Including it as a precondition
+        // causes Brain.checkMemory to always return false (null key → returns 0), silently
+        // blocking the task from ever starting. It must NOT be present in the precondition map.
         FollowEmeraldAppleTask task = new FollowEmeraldAppleTask();
 
         Field entryConditionField = Behavior.class.getDeclaredField("entryCondition");
@@ -68,15 +71,14 @@ class FollowEmeraldAppleTaskTest {
         Map<MemoryModuleType<?>, MemoryStatus> entryCondition =
             (Map<MemoryModuleType<?>, MemoryStatus>) entryConditionField.get(task);
 
-        assertTrue(entryCondition.containsKey(MemoryModuleType.IS_PANICKING),
-            "Precondition map must contain IS_PANICKING");
-        assertEquals(MemoryStatus.VALUE_ABSENT,
-            entryCondition.get(MemoryModuleType.IS_PANICKING),
-            "IS_PANICKING must map to VALUE_ABSENT");
+        assertFalse(entryCondition.containsKey(MemoryModuleType.IS_PANICKING),
+            "Precondition map must NOT contain IS_PANICKING — it is absent from the Villager brain and would permanently block task start");
     }
 
     @Test
-    void preconditionMapHasExactlyTwoEntries() throws Exception {
+    void preconditionMapHasExactlyOneEntry() throws Exception {
+        // The only valid precondition is NEAREST_TEMPTING_PLAYER=VALUE_PRESENT.
+        // IS_PANICKING was removed because it is not in the Villager brain memory map.
         FollowEmeraldAppleTask task = new FollowEmeraldAppleTask();
 
         Field entryConditionField = Behavior.class.getDeclaredField("entryCondition");
@@ -85,7 +87,7 @@ class FollowEmeraldAppleTaskTest {
         Map<MemoryModuleType<?>, MemoryStatus> entryCondition =
             (Map<MemoryModuleType<?>, MemoryStatus>) entryConditionField.get(task);
 
-        assertEquals(2, entryCondition.size(),
-            "Precondition map must have exactly 2 entries: NEAREST_TEMPTING_PLAYER and IS_PANICKING");
+        assertEquals(1, entryCondition.size(),
+            "Precondition map must have exactly 1 entry: NEAREST_TEMPTING_PLAYER=VALUE_PRESENT");
     }
 }

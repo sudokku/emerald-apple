@@ -20,11 +20,15 @@ public abstract class VillagerMixin {
         at = @At("RETURN")
     )
     private void emeraldApple$injectBrainTasks(Brain<Villager> brain, CallbackInfo ci) {
-        brain.addActivity(
-            Activity.IDLE,
-            ImmutableList.of(
-                Pair.of(4, new FollowEmeraldAppleTask())
-            )
+        ImmutableList<Pair<Integer, FollowEmeraldAppleTask>> tasks = ImmutableList.of(
+            Pair.of(4, new FollowEmeraldAppleTask())
         );
+        // Register in all three waking activities so employed villagers follow during WORK
+        // and MEET periods, not just IDLE. Villager schedule: IDLE(0-2000), WORK(2000-9000),
+        // MEET(9000-11000), IDLE(11000-12000), REST(12000-24000). Priority 4 places follow
+        // between vanilla gift/trade behaviors (priority 3) and look behaviors (priority 5).
+        brain.addActivity(Activity.IDLE, tasks);
+        brain.addActivity(Activity.WORK, tasks);
+        brain.addActivity(Activity.MEET, tasks);
     }
 }

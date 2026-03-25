@@ -21,8 +21,7 @@ public class FollowEmeraldAppleTask extends Behavior<Villager> {
 
     public FollowEmeraldAppleTask() {
         super(ImmutableMap.of(
-            ModMemoryModuleTypes.NEAREST_TEMPTING_PLAYER, MemoryStatus.VALUE_PRESENT,
-            MemoryModuleType.IS_PANICKING, MemoryStatus.VALUE_ABSENT
+            ModMemoryModuleTypes.NEAREST_TEMPTING_PLAYER, MemoryStatus.VALUE_PRESENT
         ));
     }
 
