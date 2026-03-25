@@ -10,6 +10,7 @@ import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
 import net.minecraft.world.entity.ai.memory.WalkTarget;
 import net.minecraft.world.entity.npc.villager.Villager;
+import net.minecraft.world.entity.schedule.Activity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -38,7 +39,17 @@ public class FollowEmeraldAppleTask extends Behavior<Villager> {
     @Override
     protected boolean canStillUse(ServerLevel level, Villager villager, long gameTime) {
         // per D-05: memory absence covers both range and item-drop stop cases
-        return villager.getBrain().hasMemoryValue(ModMemoryModuleTypes.NEAREST_TEMPTING_PLAYER);
+        // per VILL-10: stop following when villager enters a flee/raid activity.
+        // Brain.setActiveActivity clears activeActivities and sets {CORE, newActivity}, so
+        // running behaviors are NOT auto-stopped on activity switch — we must guard here.
+        Brain<?> brain = villager.getBrain();
+        if (brain.isActive(Activity.PANIC)
+                || brain.isActive(Activity.RAID)
+                || brain.isActive(Activity.PRE_RAID)
+                || brain.isActive(Activity.HIDE)) {
+            return false;
+        }
+        return brain.hasMemoryValue(ModMemoryModuleTypes.NEAREST_TEMPTING_PLAYER);
     }
 
     @Override
@@ -76,6 +87,13 @@ public class FollowEmeraldAppleTask extends Behavior<Villager> {
     }
 
     boolean shouldContinueForVillager(Villager villager) {
-        return villager.getBrain().hasMemoryValue(ModMemoryModuleTypes.NEAREST_TEMPTING_PLAYER);
+        Brain<?> brain = villager.getBrain();
+        if (brain.isActive(Activity.PANIC)
+                || brain.isActive(Activity.RAID)
+                || brain.isActive(Activity.PRE_RAID)
+                || brain.isActive(Activity.HIDE)) {
+            return false;
+        }
+        return brain.hasMemoryValue(ModMemoryModuleTypes.NEAREST_TEMPTING_PLAYER);
     }
 }

@@ -6,6 +6,7 @@ import net.minecraft.server.Bootstrap;
 import net.minecraft.world.entity.ai.behavior.Behavior;
 import net.minecraft.world.entity.ai.memory.MemoryModuleType;
 import net.minecraft.world.entity.ai.memory.MemoryStatus;
+import net.minecraft.world.entity.schedule.Activity;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -89,5 +90,22 @@ class FollowEmeraldAppleTaskTest {
 
         assertEquals(1, entryCondition.size(),
             "Precondition map must have exactly 1 entry: NEAREST_TEMPTING_PLAYER=VALUE_PRESENT");
+    }
+
+    @Test
+    void panicActivityConstantExists() {
+        // VILL-10: canStillUse guards against Activity.PANIC (zombie attack) so that
+        // the villager stops following and is free to flee. Verify the Activity constant
+        // is resolvable — a NoSuchFieldError at runtime would silently break the guard.
+        assertNotNull(Activity.PANIC, "Activity.PANIC must exist in MC 1.21.11");
+    }
+
+    @Test
+    void raidActivityConstantsExist() {
+        // VILL-10: canStillUse also guards against RAID, PRE_RAID, and HIDE so that
+        // villagers stop following during all combat/siege scenarios.
+        assertNotNull(Activity.RAID,     "Activity.RAID must exist in MC 1.21.11");
+        assertNotNull(Activity.PRE_RAID, "Activity.PRE_RAID must exist in MC 1.21.11");
+        assertNotNull(Activity.HIDE,     "Activity.HIDE must exist in MC 1.21.11");
     }
 }
