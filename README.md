@@ -2,11 +2,18 @@
 
 A Fabric mod for Minecraft Java Edition **1.21.11** that adds a single craftable item — the **Emerald Apple**. Use it to relocate villagers or earn stacking trade discounts.
 
+<!-- BANNER: replace with a banner image (recommended: 800×200px, show item + villager following)
+![Emerald Apple banner](https://raw.githubusercontent.com/sudokku/emerald-apple/main/docs/images/banner.png)
+-->
+
 ---
 
 ## What It Does
 
 ### Villager Relocation
+
+<!-- GIF: villager following the player through a village, then stopping when apple is put away -->
+
 Hold an Emerald Apple in your hand and nearby villagers will follow you. Walk them wherever you need — to a new base, a trading hall, or away from a creeper — then put the apple away and they resume their routine.
 
 - All adult villagers follow, including employed ones
@@ -16,6 +23,9 @@ Hold an Emerald Apple in your hand and nearby villagers will follow you. Walk th
 - Panicking villagers (zombie nearby, raid active) stop following and flee — apple or not
 
 ### Stacking Hero of the Village
+
+<!-- GIF or screenshot: eating multiple apples and watching the effect level climb in the HUD -->
+
 Eating an Emerald Apple grants **Hero of the Village** for 2 minutes. Eat another while the effect is active to upgrade it by one level (up to Level V). Each apple also resets the timer, so you can maintain the effect indefinitely.
 
 | Apples Eaten | Effect Level | Trade Discount |
@@ -29,6 +39,8 @@ Eating an Emerald Apple grants **Hero of the Village** for 2 minutes. Eat anothe
 ---
 
 ## Crafting
+
+<!-- Screenshot: crafting table with 8 emeralds surrounding 1 apple -->
 
 Shaped recipe — same pattern as a Golden Apple, but with emeralds:
 
