@@ -67,7 +67,10 @@ Plans:
   3. A baby villager never moves toward an apple-holding player
   4. A villager that begins panicking (zombie nearby) stops following mid-chase and flees; a sleeping villager does not respond to an apple holder
   5. Two players each holding an Emerald Apple simultaneously cause nearby villagers to split — each villager follows the nearest apple holder independently, with no oscillation between holders
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 04-01-PLAN.md -- FollowEmeraldAppleTask implementation with unit tests, VillagerMixin update, skeleton deletion
+- [ ] 04-02-PLAN.md -- In-game verification of all follow behavior requirements (VILL-07 through VILL-12)
 
 ## Progress
 
@@ -76,7 +79,7 @@ Plans:
 | 1. Item Foundation | 2/2 | Complete   | 2026-03-23 |
 | 2. Eat Effect and Config | 2/2 | Complete   | 2026-03-24 |
 | 3. Brain Injection Scaffold | 2/2 | Complete   | 2026-03-24 |
-| 4. Follow Behavior | 0/? | Not started | - |
+| 4. Follow Behavior | 0/2 | Planning complete | - |
 
 ---
 *Roadmap created: 2026-03-23*
